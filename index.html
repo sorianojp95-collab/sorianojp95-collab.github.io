@@ -5,81 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Juan Pablo Soriano, Product Manager</title>
   <meta name="description" content="Juan Pablo Soriano is a product manager in Barcelona, working on stocks, ETFs and crypto at N26.">
+  <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Intro + career slideshow -->
-<header class="career" data-place="mexico">
-  <div class="intro">
-    <h1>Juan Pablo Soriano</h1>
-    <p>I'm a product manager in Barcelona. I build investment products at N26, the German digital bank.</p>
+<nav aria-label="Main">
+  <a href="#top" aria-label="JPS, back to top">JPS</a>
+  <div>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
   </div>
-  <div class="slides" tabindex="0" role="region" aria-label="My career, one step per slide">
-    <div class="slide" data-place="mexico">
-      <h2>Transfer pricing</h2>
-      <p><strong>BDO Mexico</strong><br>Consultancy for national and multinational companies.</p>
-    </div>
-    <div class="slide" data-place="mexico">
-      <h2>Corporate finance</h2>
-      <p><strong>EY Mexico</strong><br>Transfer pricing and valuations for multinational companies.</p>
-    </div>
-    <div class="slide" data-place="italy">
-      <h2>Master in Finance and Tech</h2>
-      <p><strong>Bologna Business School, Italy</strong><br>Master of Science, 2020 to 2022.</p>
-    </div>
-    <div class="slide" data-place="n26">
-      <h2>Intern</h2>
-      <p><strong>N26, banking operations</strong><br>Coordinated automation and digitization projects.</p>
-    </div>
-    <div class="slide" data-place="n26">
-      <h2>Analyst</h2>
-      <p><strong>N26, banking operations</strong><br>Led a project that digitizes 30,000 letters a month.</p>
-    </div>
-    <div class="slide" data-place="n26">
-      <h2>Project Manager Associate</h2>
-      <p><strong>N26, financial products</strong><br>A portfolio across crypto, equities, savings and automation.</p>
-    </div>
-    <div class="slide" data-place="n26">
-      <h2>Crypto</h2>
-      <p><strong>N26, associate product manager</strong><br>Led the launch of Crypto Swaps.</p>
-    </div>
-    <div class="slide" data-place="n26">
-      <h2>Digital assets</h2>
-      <p><strong>N26, product manager</strong><br>Stocks, ETFs, funds and crypto. This is where I am now.</p>
-    </div>
-  </div>
-  <div class="line">
-    <span class="ball" aria-hidden="true"></span>
-    <button class="stop" aria-label="2018: Transfer pricing">2018</button>
-    <button class="stop" aria-label="2019: Corporate finance">2019</button>
-    <button class="stop" aria-label="2020: Master in Finance and Tech">2020</button>
-    <button class="stop" aria-label="2021: Intern">2021</button>
-    <button class="stop" aria-label="2022: Analyst">2022</button>
-    <button class="stop" aria-label="2023: Project Manager Associate">2023</button>
-    <button class="stop" aria-label="2024: Crypto">2024</button>
-    <button class="stop" aria-label="2025: Digital assets">2025</button>
-  </div>
-  <button class="pill" id="play">Play</button>
-</header>
+</nav>
 
-<main>
+<main id="top">
+  <!-- First screen -->
+  <section class="hero">
+    <h1>Juan Pablo Soriano</h1>
+    <p>Product manager for investments at N26, the German digital bank. Based in Barcelona.</p>
+  </section>
+
+  <section class="statement">
+    <p>
+      <span>I have 7 years of experience</span>
+      <span>in finance and digital banking.</span>
+      <span>Today I build the products people use to invest:</span>
+      <span>stocks, ETFs, funds and crypto.</span>
+      <span>I set priorities from data, A/B tests</span>
+      <span>and conversations with customers.</span>
+    </p>
+  </section>
+
   <!-- Product deliveries -->
-  <section class="deliveries">
-    <div>
-      <h2>Product deliveries</h2>
-      <p>I set roadmap priorities from data, A/B tests and customer interviews. I've led crypto and equities features built on third-party APIs.</p>
-    </div>
+  <section class="deliveries" id="work">
+    <h2>Product deliveries</h2>
     <dl>
-      <div><dt>Exchange-traded commodities (ETCs)</dt><dd>Led the launch of the platform's first complex asset class, which lets customers trade precious metals such as gold and silver.</dd></div>
-      <div><dt>Crypto Swaps</dt><dd>Led the launch, which lifted net revenue by 15%.</dd></div>
-      <div><dt>International expansion</dt><dd>Led the expansion of wealth products into other core European markets.</dd></div>
-      <div><dt>Ready-Made Funds</dt><dd>Grew assets under management 3x in 6 months, through funnel optimization and A/B testing.</dd></div>
+      <div><dt><svg class="figure" viewBox="0 0 360 200" role="img" aria-label="A stack of silver and gold bars"><defs><linearGradient id="gold-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d892"/><stop offset=".5" stop-color="#e2bd6b"/><stop offset="1" stop-color="#c99f49"/></linearGradient><linearGradient id="silver-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eaed"/><stop offset=".5" stop-color="#b9bdc3"/><stop offset="1" stop-color="#8f949b"/></linearGradient><clipPath id="shine-area"><polygon points="130.7,25.5 257.4,71.6 229.3,81.8 102.6,35.7"/><polygon points="90.2,62.7 229.3,113.3 229.3,81.8 102.6,35.7"/></clipPath></defs><g class="ingot silver" style="--i:0"><polygon class="side" points="133.4,101.1 272.4,151.6 272.4,120.1 145.7,74.1"/><polygon class="end" points="312.9,136.9 272.4,151.6 272.4,120.1 300.6,109.9"/><polygon class="top" points="173.8,63.8 300.6,109.9 272.4,120.1 145.7,74.1"/><text transform="matrix(.88 -.32 0 1 289.6 134.1)" text-anchor="middle">Ag</text></g><g class="ingot silver" style="--i:1"><polygon class="side" points="90.2,116.7 229.3,167.3 229.3,135.8 102.6,89.7"/><polygon class="end" points="269.8,152.6 229.3,167.3 229.3,135.8 257.4,125.6"/><polygon class="top" points="130.7,79.5 257.4,125.6 229.3,135.8 102.6,89.7"/><text transform="matrix(.88 -.32 0 1 246.4 149.8)" text-anchor="middle">Ag</text></g><g class="ingot silver" style="--i:2"><polygon class="side" points="47.1,132.4 186.2,183.0 186.2,151.5 59.4,105.4"/><polygon class="end" points="226.6,168.3 186.2,183.0 186.2,151.5 214.3,141.3"/><polygon class="top" points="87.6,95.2 214.3,141.3 186.2,151.5 59.4,105.4"/><text transform="matrix(.88 -.32 0 1 203.3 165.5)" text-anchor="middle">Ag</text></g><g class="ingot gold" style="--i:3"><polygon class="side" points="111.8,81.9 250.8,132.5 250.8,101.0 124.1,54.9"/><polygon class="end" points="291.3,117.7 250.8,132.5 250.8,101.0 279.0,90.7"/><polygon class="top" points="152.3,44.7 279.0,90.7 250.8,101.0 124.1,54.9"/><text transform="matrix(.88 -.32 0 1 268.0 115.0)" text-anchor="middle">Au</text></g><g class="ingot gold" style="--i:4"><polygon class="side" points="68.7,97.6 207.7,148.1 207.7,116.7 81.0,70.6"/><polygon class="end" points="248.2,133.4 207.7,148.1 207.7,116.7 235.9,106.4"/><polygon class="top" points="109.2,60.3 235.9,106.4 207.7,116.7 81.0,70.6"/><text transform="matrix(.88 -.32 0 1 224.9 130.7)" text-anchor="middle">Au</text></g><g class="ingot gold" style="--i:5"><polygon class="side" points="90.2,62.7 229.3,113.3 229.3,81.8 102.6,35.7"/><polygon class="end" points="269.8,98.6 229.3,113.3 229.3,81.8 257.4,71.6"/><polygon class="top" points="130.7,25.5 257.4,71.6 229.3,81.8 102.6,35.7"/><text transform="matrix(.88 -.32 0 1 246.4 95.8)" text-anchor="middle">Au</text></g><g clip-path="url(#shine-area)"><path class="shine" d="M-40 0H-12L28 200H0Z"/></g></svg>Exchange-traded commodities (ETCs)</dt><dd>Led the launch of the platform's first complex asset class, which lets customers trade precious metals such as gold and silver.</dd></div>
+      <div><dt><svg class="figure" viewBox="0 0 360 200" role="img" aria-label="Two coins trading places, next to net revenue rising from 100 to 115"><path class="thin" d="M50 100C50 52 130 52 130 100M130 108C130 156 50 156 50 108"/><g class="coin a"><circle cx="130" cy="104" r="24"/><text x="130" y="110" text-anchor="middle">A</text></g><g class="coin b"><circle cx="50" cy="104" r="24"/><text x="50" y="110" text-anchor="middle">B</text></g><path class="thin" d="M200 164H340"/><rect class="bar" x="214" y="64" width="46" height="100"/><rect class="bar gold" x="280" y="49" width="46" height="115"/><text x="237" y="56" text-anchor="middle">100</text><text x="303" y="41" text-anchor="middle">115</text><text class="dim" x="270" y="188" text-anchor="middle">Net revenue, before = 100</text></svg>Crypto Swaps</dt><dd>Led the launch, which lifted net revenue by 15%.</dd></div>
+      <div><dt><svg class="figure" viewBox="0 0 360 200" role="img" aria-label="One market connecting to several others"><path class="link" pathLength="1" style="--i:0" d="M52 100C150 100 200 24 300 24"/><circle class="node" style="--i:0" cx="300" cy="24" r="8"/><path class="link" pathLength="1" style="--i:1" d="M52 100C150 100 200 64 322 64"/><circle class="node" style="--i:1" cx="322" cy="64" r="8"/><path class="link" pathLength="1" style="--i:2" d="M52 100C150 100 200 106 312 106"/><circle class="node" style="--i:2" cx="312" cy="106" r="8"/><path class="link" pathLength="1" style="--i:3" d="M52 100C150 100 200 146 326 146"/><circle class="node" style="--i:3" cx="326" cy="146" r="8"/><path class="link" pathLength="1" style="--i:4" d="M52 100C150 100 200 182 292 182"/><circle class="node" style="--i:4" cx="292" cy="182" r="8"/><circle class="home" cx="52" cy="100" r="13"/></svg>International expansion</dt><dd>Led the expansion of wealth products into other core European markets.</dd></div>
+      <div><dt><svg class="figure" viewBox="0 0 360 200" role="img" aria-label="One block of assets becoming three over six months"><path class="thin" d="M40 164H320"/><path class="thin" d="M70 160V168"/><path class="thin" d="M107 160V168"/><path class="thin" d="M143 160V168"/><path class="thin" d="M180 160V168"/><path class="thin" d="M216 160V168"/><path class="thin" d="M253 160V168"/><path class="thin" d="M290 160V168"/><rect class="bar" x="46" y="118" width="48" height="42"/><rect class="bar gold" x="266" y="118" width="48" height="42"/><rect class="bar gold up" style="--i:1" x="266" y="72" width="48" height="42"/><rect class="bar gold up" style="--i:2" x="266" y="26" width="48" height="42"/><text class="dim" x="70" y="188" text-anchor="middle">Start</text><text class="dim" x="290" y="188" text-anchor="middle">6 months</text><text x="70" y="108" text-anchor="middle">1x</text><text x="290" y="18" text-anchor="middle">3x</text></svg>Ready-Made Funds</dt><dd>Grew assets under management 3x in 6 months, through funnel optimization and A/B testing.</dd></div>
     </dl>
   </section>
 
+  <!-- Limit and stop orders, explained -->
+  <section class="order">
+    <div>
+      <h2>Two orders, one idea</h2>
+      <p>I led the development of limit and stop orders. Both let you decide on a price now and step away. Try one: you own something at 100 and want to sell it.</p>
+      <dl class="meaning">
+        <div><dt>Limit order</dt><dd>Sell only if the price rises to my level.</dd></div>
+        <div><dt>Stop order</dt><dd>Sell if the price falls to my level.</dd></div>
+      </dl>
+    </div>
+    <div class="try">
+      <svg viewBox="0 0 600 320" role="img" aria-label="Example price line that falls, rises and falls again">
+        <line class="start" x1="20" x2="580" y1="160" y2="160"/>
+        <polyline id="after" points="20,160 36,154 52,163 68,171 84,167 100,180 116,191 132,186 148,201 164,210 180,203 196,215 212,220 228,209 244,194 260,199 276,181 292,165 308,170 324,152 340,136 356,142 372,125 388,110 404,117 420,101 436,86 452,92 468,74 484,68 500,79 516,75 532,94 548,105 564,100 580,118"/>
+        <polyline id="price" points="20,160 36,154 52,163 68,171 84,167 100,180 116,191 132,186 148,201 164,210 180,203 196,215 212,220 228,209 244,194 260,199 276,181 292,165 308,170 324,152 340,136 356,142 372,125 388,110 404,117 420,101 436,86 452,92 468,74 484,68 500,79 516,75 532,94 548,105 564,100 580,118"/>
+        <line id="level" x1="20" x2="580" y1="90" y2="90"/>
+        <text id="level-label" x="580" y="80" text-anchor="end">110</text>
+        <circle id="dot" cx="580" cy="118" r="7"/>
+      </svg>
+      <div class="controls" hidden>
+        <div class="kinds" role="group" aria-label="Order type">
+          <button class="button" data-kind="limit" aria-pressed="true">Limit order</button>
+          <button class="button" data-kind="stop" aria-pressed="false">Stop order</button>
+        </div>
+        <label for="my-price">My price: <output id="my-price-text">110</output></label>
+        <input type="range" id="my-price" min="101" max="118" value="110">
+        <p id="outcome" aria-live="polite"></p>
+      </div>
+      <p class="note">Example with made-up prices. Not investment advice.</p>
+    </div>
+  </section>
+
+  <!-- Career slideshow -->
+  <section class="career">
+    <h2>Career so far</h2>
+    <div class="stage">
+    <div class="slides" tabindex="0" role="region" aria-label="My career, one step per slide">
+      <div class="slide">
+        <h3>Transfer pricing</h3>
+        <p><strong>BDO Mexico</strong><br>Consultancy for national and multinational companies.</p>
+      </div>
+      <div class="slide">
+        <h3>Corporate finance</h3>
+        <p><strong>EY Mexico</strong><br>Transfer pricing and valuations for multinational companies.</p>
+      </div>
+      <div class="slide">
+        <h3>Master in Finance and Tech</h3>
+        <p><strong>Bologna Business School, Italy</strong><br>Master of Science, 2020 to 2022.</p>
+      </div>
+      <div class="slide">
+        <h3>Intern</h3>
+        <p><strong>N26, banking operations</strong><br>Coordinated automation and digitization projects.</p>
+      </div>
+      <div class="slide">
+        <h3>Analyst</h3>
+        <p><strong>N26, banking operations</strong><br>Led a project that digitizes 30,000 letters a month.</p>
+      </div>
+      <div class="slide">
+        <h3>Project Manager Associate</h3>
+        <p><strong>N26, financial products</strong><br>A portfolio across crypto, equities, savings and automation.</p>
+      </div>
+      <div class="slide">
+        <h3>Crypto</h3>
+        <p><strong>N26, associate product manager</strong><br>Led the launch of Crypto Swaps.</p>
+      </div>
+      <div class="slide">
+        <h3>Digital assets</h3>
+        <p><strong>N26, product manager</strong><br>Stocks, ETFs, funds and crypto. My current role.</p>
+      </div>
+    </div>
+      <div class="years">
+        <span class="light" aria-hidden="true"></span>
+        <button class="stop" aria-label="Year 1: Transfer pricing"><span class="word">Year </span>1</button>
+        <button class="stop" aria-label="Year 2: Corporate finance"><span class="word">Year </span>2</button>
+        <button class="stop" aria-label="Master in Finance and Tech">Master</button>
+        <button class="stop" aria-label="Year 3: Intern"><span class="word">Year </span>3</button>
+        <button class="stop" aria-label="Year 4: Analyst"><span class="word">Year </span>4</button>
+        <button class="stop" aria-label="Year 5: Project Manager Associate"><span class="word">Year </span>5</button>
+        <button class="stop" aria-label="Year 6: Crypto"><span class="word">Year </span>6</button>
+        <button class="stop" aria-label="Year 7: Digital assets"><span class="word">Year </span>7</button>
+      </div>
+      <p class="caption">Year of experience when each step began</p>
+      <button class="button" id="play">Play</button>
+    </div>
+  </section>
+
   <!-- Experience -->
-  <section class="experience">
+  <section class="experience" id="experience">
     <h2>Experience</h2>
     <article>
       <p class="dates">May 2025 to present</p>
@@ -117,6 +173,8 @@
         </ul>
       </div>
     </article>
+    <details open>
+      <summary>Earlier roles, 2018 to 2023</summary>
     <article>
       <p class="dates">Jun 2022 to Mar 2023</p>
       <div>
@@ -159,9 +217,10 @@
         </ul>
       </div>
     </article>
+    </details>
   </section>
 
-  <!-- Education and skills -->
+  <!-- Education, skills and outside work -->
   <section class="background">
     <div>
       <h2>Education</h2>
@@ -182,25 +241,14 @@
       </ul>
     </div>
   </section>
-
-  <!-- Tennis game -->
-  <section class="tennis">
-    <div>
-      <h2>Fancy a rally?</h2>
-      <p>Outside work I play tennis, run, look for good coffee and, since December 2026, learn to code by building this site. Slide your finger, move the mouse or use the arrow keys to keep the ball going.</p>
-      <p class="verdict" id="score" aria-live="polite">Rally: 0. Best: 0.</p>
-      <button class="pill" id="serve">Serve</button>
-    </div>
-    <canvas id="court" width="600" height="600" tabindex="0" aria-label="Tennis game. Use the left and right arrow keys to move."></canvas>
-  </section>
 </main>
 
 <!-- Contact -->
-<footer class="contact">
+<footer id="contact">
   <h2>Let's talk</h2>
   <p>The best way to reach me is LinkedIn.</p>
-  <a class="pill" href="https://es.linkedin.com/in/juanpablosoriano">LinkedIn</a>
-  <a class="pill" href="https://github.com/sorianojp95-collab">GitHub</a>
+  <a class="button" href="https://es.linkedin.com/in/juanpablosoriano">LinkedIn</a>
+  <a class="button" href="https://github.com/sorianojp95-collab">GitHub</a>
 </footer>
 
 <script src="script.js"></script>

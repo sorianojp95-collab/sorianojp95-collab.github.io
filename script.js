@@ -1,11 +1,11 @@
 // The career slideshow. The slides themselves are in index.html.
 const secondsPerSlide = 2.8; // change this to make it faster or slower
 
-const career = document.querySelector(".career");
+const stage = document.querySelector(".stage");
 const track = document.querySelector(".slides");
 const slides = document.querySelectorAll(".slide");
 const stops = document.querySelectorAll(".stop");
-const careerBall = document.querySelector(".ball");
+const light = document.querySelector(".light");
 const playButton = document.querySelector("#play");
 const last = slides.length - 1;
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,13 +16,18 @@ let timer = null;
 function followSlides() {
   const position = track.scrollLeft / track.clientWidth; // 0 to 7, with decimals
   current = Math.round(position);
-  career.dataset.place = slides[current].dataset.place;
   stops.forEach((stop, i) => stop.setAttribute("aria-current", i === current));
+  if (!timer) playButton.textContent = current === last ? "Play again" : "Play";
 
-  // The ball moves along the line and hops between two stops.
-  const hop = lessMotion ? 0 : Math.abs(Math.sin(position * Math.PI)) * 48;
-  careerBall.style.left = `${(position + 0.5) / slides.length * 100}%`;
-  careerBall.style.transform = `translateY(${-hop}px)`;
+  // The gold light moves along the line, and lights the background above it.
+  const place = `${(position + 0.5) / slides.length * 100}%`;
+  light.style.left = place;
+  stage.style.setProperty("--light", place);
+  stage.style.setProperty("--done", position / last); // how much of the line is gold
+  stops.forEach((stop, i) => stop.classList.toggle("done", i <= position + 0.05));
+  slides.forEach((slide, i) => { // fade slides in and out as they pass
+    slide.style.opacity = Math.max(0, 1 - Math.abs(position - i) * 1.6);
+  });
 }
 
 function goTo(number) {
@@ -52,91 +57,142 @@ track.addEventListener("scroll", followSlides);
 window.addEventListener("resize", () => { track.scrollLeft = current * track.clientWidth; });
 
 followSlides();
-if (!lessMotion) startShow(); // plays once by itself, then rests on today
 
-// The tennis game. The court is 600 x 600; x goes right, y goes down.
-const court = document.querySelector("#court");
-const pen = court.getContext("2d");
-const racketWidth = 130; // make this smaller for a harder game
-let racket = 300;
-let ball = { x: 300, y: 300, speedX: 0, speedY: 0 };
-let playing = false;
-let rally = 0;
-let best = 0;
-let lastTime = 0;
+// Play once by itself, the first time the line is on screen.
+const watcher = new IntersectionObserver((entries) => {
+  if (!entries[0].isIntersecting) return;
+  watcher.disconnect();
+  if (!lessMotion && current === 0) startShow();
+}, { threshold: 1 });
+watcher.observe(document.querySelector(".years"));
 
-function draw() {
-  pen.fillStyle = "#1f3fd6";
-  pen.fillRect(0, 0, 600, 600);
-  pen.strokeStyle = "white";
-  pen.lineWidth = 5;
-  pen.strokeRect(60, -10, 480, 540);
-  pen.strokeRect(60, 250, 240, 280);
-  pen.strokeRect(300, 250, 240, 280);
-  pen.fillStyle = "tomato";
-  pen.beginPath();
-  pen.roundRect(racket - racketWidth / 2, 555, racketWidth, 18, 9);
-  pen.fill();
-  pen.fillStyle = "#e4f55a";
-  pen.beginPath();
-  pen.arc(ball.x, ball.y, 15, 0, Math.PI * 2);
-  pen.fill();
+// The statement: each phrase lights up as it scrolls into the page.
+const phrases = document.querySelectorAll(".statement span");
+
+function lightPhrases() {
+  phrases.forEach((phrase) => {
+    const top = phrase.getBoundingClientRect().top;
+    phrase.classList.toggle("unlit", top > window.innerHeight * 0.68);
+  });
+}
+if (!lessMotion) {
+  window.addEventListener("scroll", lightPhrases, { passive: true });
+  lightPhrases();
 }
 
-function showScore(ending) {
-  document.querySelector("#score").textContent = `${ending}Rally: ${rally}. Best: ${best}.`;
+// The four delivery drawings: each plays once, when you reach it.
+if (!lessMotion) {
+  const drawings = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.replace("wait", "play");
+      drawings.unobserve(entry.target);
+    });
+  }, { threshold: 0.7 });
+  document.querySelectorAll(".figure").forEach((figure) => {
+    figure.classList.add("wait");
+    drawings.observe(figure);
+  });
 }
 
-function play(time) {
-  if (!playing) return;
-  const seconds = Math.min((time - lastTime) / 1000, 0.03);
-  lastTime = time;
-  ball.x += ball.speedX * seconds;
-  ball.y += ball.speedY * seconds;
+// Limit and stop orders. These prices are made up: change them and see what happens.
+const prices = [100, 100.8, 99.6, 98.4, 99, 97.2, 95.6, 96.3, 94.2, 92.8, 93.9, 92.1, 91.4, 93, 95.2, 94.4, 97, 99.3, 98.6, 101.2, 103.4, 102.5, 105, 107.2, 106.1, 108.4, 110.6, 109.7, 112.3, 113.1, 111.6, 112.2, 109.4, 107.8, 108.5, 106];
+const priceLine = document.querySelector("#price");
+const afterLine = document.querySelector("#after");
+const levelLine = document.querySelector("#level");
+const levelLabel = document.querySelector("#level-label");
+const dot = document.querySelector("#dot");
+const slider = document.querySelector("#my-price");
+const outcome = document.querySelector("#outcome");
+const kindButtons = document.querySelectorAll("[data-kind]");
+let kind = "limit";
+let frame = null;
 
-  if (ball.x < 15) ball.speedX = Math.abs(ball.speedX);
-  if (ball.x > 585) ball.speedX = -Math.abs(ball.speedX);
-  if (ball.y < 15) ball.speedY = Math.abs(ball.speedY);
+const toX = (step) => 20 + step * 560 / (prices.length - 1);
+const toY = (price) => 20 + (120 - price) * 7;
 
-  const overRacket = Math.abs(ball.x - racket) < racketWidth / 2 + 12;
-  if (ball.speedY > 0 && ball.y > 542 && ball.y < 575 && overRacket) {
-    ball.speedY = -(330 + rally * 18); // each hit makes it faster
-    ball.speedX = (ball.x - racket) * 5;
-    rally += 1;
-    best = Math.max(best, rally);
-    showScore("");
+// The price at any moment, including between two points.
+function priceAt(step) {
+  const before = Math.floor(step);
+  const after = Math.min(before + 1, prices.length - 1);
+  return prices[before] + (prices[after] - prices[before]) * (step - before);
+}
+
+function drawPrice(step) {
+  const points = prices.slice(0, Math.floor(step) + 1).map((price, i) => `${toX(i)},${toY(price)}`);
+  points.push(`${toX(step)},${toY(priceAt(step))}`);
+  priceLine.setAttribute("points", points.join(" "));
+  dot.setAttribute("cx", toX(step));
+  dot.setAttribute("cy", toY(priceAt(step)));
+}
+
+function drawLevel() {
+  const y = toY(slider.value);
+  levelLine.setAttribute("y1", y);
+  levelLine.setAttribute("y2", y);
+  levelLabel.setAttribute("y", y - 10);
+  levelLabel.textContent = slider.value;
+  document.querySelector("#my-price-text").textContent = slider.value;
+}
+
+// Find the exact moment the price reaches the level. Returns null if it never does.
+function findHit(level) {
+  for (let i = 1; i < prices.length; i++) {
+    const reached = kind === "limit" ? prices[i] >= level : prices[i] <= level;
+    if (reached) return i - 1 + (level - prices[i - 1]) / (prices[i] - prices[i - 1]);
   }
-  if (ball.y > 630) {
-    playing = false;
-    showScore("Out! ");
-    document.querySelector("#serve").textContent = "Serve again";
+  return null;
+}
+
+function runOrder() {
+  cancelAnimationFrame(frame);
+  drawLevel();
+  dot.classList.remove("hit");
+  afterLine.classList.add("hidden");
+  outcome.textContent = "";
+  const hit = findHit(Number(slider.value));
+  const end = hit === null ? prices.length - 1 : hit;
+  const began = performance.now();
+
+  function next(now) {
+    const step = lessMotion ? end : Math.min(end, Math.max(0, now - began) / 80);
+    drawPrice(step);
+    if (step < end) {
+      frame = requestAnimationFrame(next);
+      return;
+    }
+    dot.classList.toggle("hit", hit !== null);
+    afterLine.classList.remove("hidden"); // what the price did next
+    if (hit === null) {
+      outcome.textContent = `The price never reached ${slider.value}, so nothing was sold.`;
+    } else if (kind === "limit") {
+      outcome.textContent = `The price rose to ${slider.value}, so the order can be filled at ${slider.value} or better.`;
+    } else {
+      outcome.textContent = `The price fell to ${slider.value} and triggered the sale. The final price isn't guaranteed: it can end up lower.`;
+    }
   }
-  draw();
-  requestAnimationFrame(play);
+  frame = requestAnimationFrame(next);
 }
 
-function moveRacket(x) {
-  racket = Math.max(racketWidth / 2, Math.min(600 - racketWidth / 2, x));
-  draw();
+function chooseKind(name) {
+  kind = name;
+  slider.min = kind === "limit" ? 101 : 82;
+  slider.max = kind === "limit" ? 118 : 99;
+  slider.value = kind === "limit" ? 110 : 94;
+  kindButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.kind === kind));
+  runOrder();
 }
 
-document.querySelector("#serve").addEventListener("click", () => {
-  if (playing) return;
-  ball = { x: 300, y: 60, speedX: Math.random() * 240 - 120, speedY: 300 };
-  rally = 0;
-  playing = true;
-  lastTime = performance.now();
-  showScore("");
-  court.focus({ preventScroll: true });
-  court.scrollIntoView({ block: "nearest" });
-  requestAnimationFrame(play);
-});
-["pointermove", "pointerdown"].forEach((name) => court.addEventListener(name, (event) => {
-  const box = court.getBoundingClientRect();
-  moveRacket((event.clientX - box.left) / box.width * 600);
-}));
-court.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") moveRacket(racket - 45);
-  if (event.key === "ArrowRight") moveRacket(racket + 45);
-});
-draw();
+document.querySelector(".controls").hidden = false;
+kindButtons.forEach((button) => button.addEventListener("click", () => chooseKind(button.dataset.kind)));
+slider.addEventListener("input", runOrder);
+
+const orderWatcher = new IntersectionObserver((entries) => {
+  if (!entries[0].isIntersecting) return;
+  orderWatcher.disconnect();
+  runOrder();
+}, { threshold: 0.6 });
+orderWatcher.observe(document.querySelector(".try svg"));
+
+// On phones, start with the earlier roles closed.
+if (window.innerWidth <= 760) document.querySelector("details").open = false;
