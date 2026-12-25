@@ -1,0 +1,84 @@
+/* Fonts: stored in the fonts folder */
+@font-face { font-family: "Bagel Fat One"; src: url("fonts/bagel-fat-one.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+/* Colors: change one here and it changes everywhere */
+:root {
+  --sea: #1f3fd6;
+  --land: #1731ab;
+  --ink: #131c57;
+  --pink: #ffbdd6;
+  --tomato: tomato;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sea); color: var(--ink); font: 1.125rem/1.55 "Figtree", system-ui, sans-serif; }
+h1, h2 { font-family: "Bagel Fat One", system-ui, sans-serif; font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+p { margin: 0; max-width: 34em; }
+button { font: inherit; font-weight: 700; cursor: pointer; border: 0; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
+
+/* Hello + map */
+.trip { color: var(--white); display: grid; grid-template-columns: 1fr minmax(0, 46vw); min-height: 100vh; }
+.hello { padding: clamp(28px, 6vw, 88px); padding-right: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+h1 { font-size: clamp(3.6rem, 9.2vw, 9rem); line-height: 1.04; }
+.hello > div > p { margin-top: 28px; font-size: 1.3rem; max-width: 26em; }
+.stop h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--pink); }
+.stop p { margin: 8px 0 20px; min-height: 3.1em; }
+.pill { background: var(--white); color: var(--ink); border-radius: 99px; padding: 12px 24px; }
+.pill:hover { background: var(--pink); }
+
+.map { position: relative; align-self: center; aspect-ratio: var(--ratio); width: 100%; max-height: 100vh; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.land { fill: var(--land); }
+.map svg { mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(transparent, #000 8%, #000 94%, transparent); mask-composite: intersect; }
+.route { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 8; stroke-linecap: round; }
+.pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border-radius: 50%; background: var(--white); color: var(--ink); font-size: .95rem; }
+.pin[aria-pressed="true"] { background: var(--tomato); transform: scale(1.35); z-index: 1; }
+
+/* Coffee */
+.coffee { background: var(--pink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 110px); align-items: center; padding: clamp(64px, 10vw, 140px) clamp(28px, 6vw, 88px); }
+.glass { width: min(100%, 300px); justify-self: center; }
+.coffee p { margin: 20px 0; }
+.verdict { font-weight: 700; font-size: 1.3rem; min-height: 1.6em; }
+.coffee .pill { background: var(--ink); color: var(--white); }
+.coffee .pill:hover { background: var(--sea); }
+#cubes rect { opacity: 0; transform: translateY(-60px); transition: transform .35s ease-in, opacity .1s; }
+#cubes rect.in { opacity: 1; transform: none; }
+
+/* Trip recap and about me */
+.recap { background: var(--white); padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(32px, 7vw, 110px); }
+.recap h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 14px; }
+dl { margin: 0; }
+dl div { padding: 12px 0; border-bottom: 2px solid var(--pink); }
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+/* Tennis */
+.tennis { background: var(--ink); color: var(--white); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 110px); align-items: center; padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); }
+.tennis p { margin: 20px 0; }
+#court { width: 100%; height: auto; display: block; touch-action: pan-y; }
+
+/* Clocks */
+.clocks { background: var(--sea); color: var(--white); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 7vw, 110px); padding: clamp(56px, 8vw, 100px) clamp(28px, 6vw, 88px); }
+.clock { font: 400 clamp(4rem, 12vw, 9rem)/1.1 "Bagel Fat One", system-ui, sans-serif; color: var(--pink); }
+
+/* Contact */
+.contact { background: var(--tomato); padding: clamp(56px, 8vw, 110px) clamp(28px, 6vw, 88px); }
+.contact p { margin: 18px 0 26px; font-weight: 500; }
+a.pill { display: inline-block; font-weight: 700; text-decoration: none; margin: 0 8px 8px 0; }
+.contact :focus-visible { outline-color: var(--ink); }
+
+@media (max-width: 760px) {
+  .trip { grid-template-columns: 1fr; }
+  .hello { display: contents; }
+  .hello > div:first-child { padding: 36px 24px 20px; }
+  .map { order: 1; }
+  .stop { order: 2; padding: 24px 24px 48px; }
+  h1 { font-size: clamp(3rem, 16.5vw, 6.5rem); }
+  .coffee, .recap, .tennis, .clocks { grid-template-columns: 1fr; }
+  .glass { width: 210px; order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { #cubes rect { transition: none; } }
