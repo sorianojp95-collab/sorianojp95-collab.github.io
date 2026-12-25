@@ -1,60 +1,58 @@
-// The nine stops of the trip. Edit the text between the quotes to change it.
-const stops = [
-  { name: "Beijing", text: "The first stop of nine, straight from Barcelona." },
-  { name: "Seoul", text: "A short flight east, and four nights in the city." },
-  { name: "Tokyo", text: "Four nights, then on by train." },
-  { name: "Kyoto", text: "Two nights between two train rides." },
-  { name: "Osaka", text: "The last stop in Japan." },
-  { name: "Hanoi", text: "Where I tried salt coffee, and liked it." },
-  { name: "Ha Long Bay", text: "Two nights sleeping on a boat." },
-  { name: "Bali", text: "Where I fell for snake fruit. It tastes better than it sounds." },
-  { name: "Doha", text: "One last stopover before home, far off the left edge of this map." }
-];
+// The career slideshow. The slides themselves are in index.html.
+const secondsPerSlide = 2.8; // change this to make it faster or slower
 
+const career = document.querySelector(".career");
+const track = document.querySelector(".slides");
+const slides = document.querySelectorAll(".slide");
+const stops = document.querySelectorAll(".stop");
+const careerBall = document.querySelector(".ball");
+const playButton = document.querySelector("#play");
+const last = slides.length - 1;
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current = 0;
-const pins = document.querySelectorAll(".pin");
+let timer = null;
 
-function showStop(number) {
-  current = number;
-  document.querySelector("#stop-name").textContent = stops[number].name;
-  document.querySelector("#stop-text").textContent = stops[number].text;
-  document.querySelector("#next").textContent =
-    number === stops.length - 1 ? "Start again" : "Next stop";
-  pins.forEach((pin, i) => pin.setAttribute("aria-pressed", i === number));
+// Runs every time the slides move, by finger or by button.
+function followSlides() {
+  const position = track.scrollLeft / track.clientWidth; // 0 to 7, with decimals
+  current = Math.round(position);
+  career.dataset.place = slides[current].dataset.place;
+  stops.forEach((stop, i) => stop.setAttribute("aria-current", i === current));
+
+  // The ball moves along the line and hops between two stops.
+  const hop = lessMotion ? 0 : Math.abs(Math.sin(position * Math.PI)) * 48;
+  careerBall.style.left = `${(position + 0.5) / slides.length * 100}%`;
+  careerBall.style.transform = `translateY(${-hop}px)`;
 }
 
-pins.forEach((pin, i) => pin.addEventListener("click", () => showStop(i)));
-document.querySelector("#next").addEventListener("click", () => {
-  showStop((current + 1) % stops.length); // after the last stop, go back to 0
-});
-
-// The coffee: each tap drops in one sugar cube.
-const verdicts = [
-  "No sugar. Just right.",
-  "One sugar. Still coffee.",
-  "Two. Careful now.",
-  "Three. That's a dessert."
-];
-let sugar = 0;
-const cubes = document.querySelectorAll("#cubes rect");
-
-document.querySelector("#sugar").addEventListener("click", (event) => {
-  sugar = (sugar + 1) % verdicts.length;
-  cubes.forEach((cube, i) => cube.classList.toggle("in", i < sugar));
-  document.querySelector("#verdict").textContent = verdicts[sugar];
-  event.target.textContent = sugar === 3 ? "Pour a new one" : "Add sugar";
-});
-
-// The clocks: ask the browser for the time in each city.
-function updateClocks() {
-  document.querySelectorAll(".clock").forEach((clock) => {
-    clock.textContent = new Date().toLocaleTimeString("en-GB", {
-      timeZone: clock.dataset.zone, hour: "2-digit", minute: "2-digit"
-    });
-  });
+function goTo(number) {
+  track.scrollTo({ left: number * track.clientWidth, behavior: lessMotion ? "auto" : "smooth" });
 }
-updateClocks();
-setInterval(updateClocks, 1000);
+
+function stopShow() {
+  clearInterval(timer);
+  timer = null;
+  playButton.textContent = current === last ? "Play again" : "Play";
+}
+
+function startShow() {
+  if (current === last) goTo(0);
+  playButton.textContent = "Pause";
+  timer = setInterval(() => {
+    if (current < last) goTo(current + 1);
+    if (current >= last - 1) setTimeout(stopShow, 900);
+  }, secondsPerSlide * 1000);
+}
+
+playButton.addEventListener("click", () => (timer ? stopShow() : startShow()));
+stops.forEach((stop, i) => stop.addEventListener("click", () => { stopShow(); goTo(i); }));
+["pointerdown", "wheel", "keydown"].forEach((name) =>
+  track.addEventListener(name, stopShow, { passive: true }));
+track.addEventListener("scroll", followSlides);
+window.addEventListener("resize", () => { track.scrollLeft = current * track.clientWidth; });
+
+followSlides();
+if (!lessMotion) startShow(); // plays once by itself, then rests on today
 
 // The tennis game. The court is 600 x 600; x goes right, y goes down.
 const court = document.querySelector("#court");

@@ -20,50 +20,62 @@ p { margin: 0; max-width: 34em; }
 button { font: inherit; font-weight: 700; cursor: pointer; border: 0; }
 :focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
 
-/* Hello + map */
-.trip { color: var(--white); display: grid; grid-template-columns: 1fr minmax(0, 46vw); min-height: 100vh; }
-.hello { padding: clamp(28px, 6vw, 88px); padding-right: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
-h1 { font-size: clamp(3.6rem, 9.2vw, 9rem); line-height: 1.04; }
-.hello > div > p { margin-top: 28px; font-size: 1.3rem; max-width: 26em; }
-.stop h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: var(--pink); }
-.stop p { margin: 8px 0 20px; min-height: 3.1em; }
 .pill { background: var(--white); color: var(--ink); border-radius: 99px; padding: 12px 24px; }
 .pill:hover { background: var(--pink); }
 
-.map { position: relative; align-self: center; aspect-ratio: var(--ratio); width: 100%; max-height: 100vh; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.land { fill: var(--land); }
-.map svg { mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(transparent, #000 8%, #000 94%, transparent); mask-composite: intersect; }
-.route { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 8; stroke-linecap: round; }
-.pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border-radius: 50%; background: var(--white); color: var(--ink); font-size: .95rem; }
-.pin[aria-pressed="true"] { background: var(--tomato); transform: scale(1.35); z-index: 1; }
+/* Career slideshow. The background changes with each place. */
+.career { --side: clamp(24px, 6vw, 88px); min-height: 100vh; min-height: 100svh; padding: clamp(32px, 5vw, 64px) 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: var(--sea); color: var(--white); transition: background .5s, color .5s; }
+.career[data-place="mexico"] { background: var(--tomato); color: var(--ink); }
+.career[data-place="italy"] { background: var(--pink); color: var(--ink); }
+.intro { padding: 0 var(--side); }
+h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+.intro p { margin-top: 12px; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; padding: 0 var(--side); }
+.slide h2 { font-size: clamp(3.4rem, 9.6vw, 9rem); min-height: 1em; }
+.slide p { margin-top: 20px; font-size: 1.3rem; }
 
-/* Coffee */
-.coffee { background: var(--pink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 110px); align-items: center; padding: clamp(64px, 10vw, 140px) clamp(28px, 6vw, 88px); }
-.glass { width: min(100%, 300px); justify-self: center; }
-.coffee p { margin: 20px 0; }
-.verdict { font-weight: 700; font-size: 1.3rem; min-height: 1.6em; }
-.coffee .pill { background: var(--ink); color: var(--white); }
-.coffee .pill:hover { background: var(--sea); }
-#cubes rect { opacity: 0; transform: translateY(-60px); transition: transform .35s ease-in, opacity .1s; }
-#cubes rect.in { opacity: 1; transform: none; }
+/* The line: one stop per year, all the same distance apart */
+.line { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); margin: 56px calc(var(--side) - 8px) 0; }
+.line::before { content: ""; position: absolute; top: 0; left: 6.25%; right: 6.25%; border-top: 4px solid; }
+.stop { background: none; color: inherit; padding: 18px 0 10px; position: relative; font-size: clamp(.9rem, 2vw, 1.1rem); font-weight: 500; }
+.stop::before { content: ""; position: absolute; top: -6px; left: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+.stop[aria-current="true"] { font-weight: 900; }
+.ball { position: absolute; z-index: 1; top: -40px; left: 6.25%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: #e4f55a; border: 3px solid var(--ink); pointer-events: none; }
+.career .pill { align-self: flex-start; margin: 0 var(--side); min-width: 8em; }
+.career :focus-visible { outline-color: currentColor; }
 
-/* Trip recap and about me */
-.recap { background: var(--white); padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(32px, 7vw, 110px); }
-.recap h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 14px; }
-dl { margin: 0; }
-dl div { padding: 12px 0; border-bottom: 2px solid var(--pink); }
-dt { font-weight: 700; }
-dd { margin: 0; }
+/* Product deliveries */
+.deliveries { background: var(--pink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px clamp(32px, 7vw, 110px); padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); }
+.deliveries p { margin-top: 20px; }
+.deliveries dl { margin: 0; }
+.deliveries dl div { padding: 22px 0; border-bottom: 2px solid var(--ink); }
+.deliveries dl div:first-child { padding-top: 0; }
+.deliveries dl div:last-child { border: 0; padding-bottom: 0; }
+.deliveries dt { font: 400 clamp(1.6rem, 3vw, 2.3rem)/1.1 "Bagel Fat One", system-ui, sans-serif; text-wrap: balance; }
+.deliveries dd { margin: 8px 0 0; }
+
+/* Experience */
+.experience { background: var(--white); padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); }
+.experience h2 { margin-bottom: 24px; }
+article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 4px 32px; padding: 32px 0; border-top: 2px solid var(--pink); }
+h3 { font-size: 1.35rem; line-height: 1.25; margin: 0; }
+.company { font-weight: 700; color: var(--sea); }
+ul { margin: 12px 0 0; padding-left: 1.1em; max-width: 38em; }
+li { margin-bottom: 6px; }
+
+/* Education and skills */
+.background { background: var(--sea); color: var(--white); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(32px, 7vw, 110px); padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); }
+.background h2 { color: var(--pink); margin-bottom: 20px; }
+.background p { margin-bottom: 24px; }
+.background ul { list-style: none; padding: 0; font-size: 1.35rem; font-weight: 600; }
 
 /* Tennis */
 .tennis { background: var(--ink); color: var(--white); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 110px); align-items: center; padding: clamp(64px, 9vw, 120px) clamp(28px, 6vw, 88px); }
 .tennis p { margin: 20px 0; }
+.verdict { font-weight: 700; font-size: 1.3rem; }
 #court { width: 100%; height: auto; display: block; touch-action: pan-y; }
-
-/* Clocks */
-.clocks { background: var(--sea); color: var(--white); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 7vw, 110px); padding: clamp(56px, 8vw, 100px) clamp(28px, 6vw, 88px); }
-.clock { font: 400 clamp(4rem, 12vw, 9rem)/1.1 "Bagel Fat One", system-ui, sans-serif; color: var(--pink); }
 
 /* Contact */
 .contact { background: var(--tomato); padding: clamp(56px, 8vw, 110px) clamp(28px, 6vw, 88px); }
@@ -72,13 +84,12 @@ a.pill { display: inline-block; font-weight: 700; text-decoration: none; margin:
 .contact :focus-visible { outline-color: var(--ink); }
 
 @media (max-width: 760px) {
-  .trip { grid-template-columns: 1fr; }
-  .hello { display: contents; }
-  .hello > div:first-child { padding: 36px 24px 20px; }
-  .map { order: 1; }
-  .stop { order: 2; padding: 24px 24px 48px; }
-  h1 { font-size: clamp(3rem, 16.5vw, 6.5rem); }
-  .coffee, .recap, .tennis, .clocks { grid-template-columns: 1fr; }
-  .glass { width: 210px; order: 2; }
+  .deliveries, .background, .tennis, article { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { #cubes rect { transition: none; } }
+@media print {
+  .career { min-height: 0; }
+  .slides, .line, .pill, .tennis { display: none; }
+  .career, .career[data-place] { background: none; color: black; }
+  body, .deliveries, .background, .contact { background: none; color: black; }
+  article, dl div { break-inside: avoid; }
+}
