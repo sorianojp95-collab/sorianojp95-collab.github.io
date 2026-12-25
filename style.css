@@ -28,12 +28,12 @@ button { font: inherit; font-weight: 700; cursor: pointer; border: 0; }
 .career[data-place="mexico"] { background: var(--tomato); color: var(--ink); }
 .career[data-place="italy"] { background: var(--pink); color: var(--ink); }
 .intro { padding: 0 var(--side); }
-h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 .intro p { margin-top: 12px; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; scroll-snap-align: start; padding: 0 var(--side); }
-.slide h2 { font-size: clamp(3.4rem, 9.6vw, 9rem); min-height: 1em; }
+.slide h2 { font-size: clamp(2.3rem, 5.4vw, 4.6rem); min-height: 1em; }
 .slide p { margin-top: 20px; font-size: 1.3rem; }
 
 /* The line: one stop per year, all the same distance apart */
